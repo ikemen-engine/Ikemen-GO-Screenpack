@@ -31,22 +31,9 @@ boundRight = 165
 boundHigh = -240
 boundLow = 0
 
-; Top and bot bounds of Z camera
-; Top is a negative number. Make it more negative if you want the
-; camera to be able to move further in the negative Z direction.
-; Bot is usually a positive number. Increase it to let the camera
-; move further in the positive Z direction.
-; If omitted, defaults to 0 for both.
-zboundtop = -20
-zboundbot = 20
-
 ; Horizontal distance player is from edge before camera starts to move
 ; left or right. Typically 50 or 60.
 tension = 50
-
-; Z distance player is from the z boundaries before camera starts to move
-; up or down.
-ztension = 20
 
 ; These parameters control the distance between the highest and lowest
 ; characters where the camera will begin to move or zoom out
