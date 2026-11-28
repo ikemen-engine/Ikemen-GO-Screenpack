@@ -285,7 +285,10 @@ slot {
     stages/stage3d.def
     stages/stage3d_outline.def
 }
-stages/stageZ.def
+slot {
+    stages/stageZ.def
+    stages/stageZ_deep.def
+}
 stages/interactivestage.def
 stages/kfm.def
 
