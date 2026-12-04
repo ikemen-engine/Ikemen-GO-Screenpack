@@ -105,7 +105,7 @@ resetBG = 1
 localCoord = 320, 240
 
 ; Scale of the stage portrait in the select screen
-portraitScale = 1.0
+portraitScale = 0.5
 
 ;  Horizontal and vertical scaling factor for drawing.
 xScale = 1
