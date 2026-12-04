@@ -118,6 +118,7 @@ resetBG = 1
 
  ;Width and height of the local coordinate space of the stage.
 localcoord = 320, 240
+portraitscale = 0.5
 
  ;Horizontal and vertical scaling factor for drawing.
 xscale = 1

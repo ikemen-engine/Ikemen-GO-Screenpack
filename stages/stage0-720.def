@@ -114,7 +114,7 @@ yscale = 1
 
   ;Specifies the display scale of the portrait for screenpack rendering
   ;This value overwrites localcoord-compliant display scale
-portraitscale = 4
+portraitscale = 2
 
 ;--------------------------------------------------------
 [Shadow]
