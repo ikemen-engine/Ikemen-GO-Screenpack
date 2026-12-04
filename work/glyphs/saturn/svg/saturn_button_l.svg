@@ -1,0 +1,4 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#FFFFFF" d="M48 16 Q56 16 56 24 L56 40 Q56 48 48 48 L16 48 Q8 48 8 40 L8 32 Q8 25.4 12.7 20.7 17.4 16 24 16 L48 16"/><path fill="#000000" stroke="#000000" stroke-width="1.6" stroke-linejoin="round" d="M23.3 26.8 L24.9 26.8 24.9 37.2 23.3 37.2 Z M26.8 32 L33.0 26.8 33.0 37.2 Z M33.6 32 L39.8 26.8 39.8 37.2 Z"/></mask></defs>
+  <rect width="64" height="64" fill="#FFFFFF" mask="url(#m)"/>
+</svg>
