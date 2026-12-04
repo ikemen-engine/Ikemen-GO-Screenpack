@@ -50,20 +50,20 @@
  ;   Multiple parameters of the same type may be defined; one will be chosen
  ;   at random. Unless stated otherwise, these rules also apply to other *.music
  ;   parameters.
-
+ ;
  ; - round<roundno>.music
  ;   IKEMEN feature: Music used at the start of the chosen round when facing this
  ;   character.
-
+ ;
  ; - final.music
  ;   IKEMEN feature: Music used at the start of the final round.
-
+ ;
  ; - life.music
  ;   IKEMEN feature: Music used when the player-controlled character has
  ;   (by default) less than 30% life during the deciding round (only affects
  ;   the side that is at risk of being defeated). Further adjustments are
  ;   available via the stage DEF file.
-
+ ;
  ; - victory.music
  ;   IKEMEN feature: Music that starts right after this character scores the
  ;   final round K.O. and continues throughout the victory screen. Unlike other
@@ -111,17 +111,14 @@
  ;   in 'rows' and 'columns' screenpack selection grid. (similar result as
  ;   hiding unselectable AI only characters in mugen without need to create tons
  ;   of unnecessary select.def slots to do so). Excluded characters are not
- ;   added to randomselect pool and won't show up in VS 100 Kumite mode.
+ ;   added to randomselect pool.
  ;
  ; - hidden
- ;   IKEMEN feature: Set the paramvalue to hide a character:
- ;   1: cursor can move to this cell, cursor, face and face background are not
- ;      rendered (same result as hiding selectable characters in mugen by
- ;      placing them outside visible grid, but without need to create lots of
- ;      unnecessary select.def slots to do so),
- ;   2: cell can't be selected, art is not rendered (slot is ignored until
- ;      character is unlocked).
- ;   3: cell behaves like randomselect slot until character is unlocked
+ ;   IKEMEN feature: Set the paramvalue to 1 to hide a character: cursor can
+ ;   move to this cell and select it, but the cursor, face and face background
+ ;   are not rendered (same result as hiding selectable characters in mugen by
+ ;   placing them outside visible grid, but without need to create lots of
+ ;   unnecessary select.def slots to do so).
  ;
  ; - order
  ;   Set the paramvalue to the default ordering priority to give the
@@ -155,21 +152,18 @@
  ; - slot
  ;   IKEMEN feature: Assigns multiple characters to a single select screen slot.
  ;   Enclose character declarations in 'slot { ... }', one per line (a trailing
- ;   comma is optional).
- ;   Keys that cycle through the slot characters are set in the screenpack via
- ;   [Select Info] cell.slot.next and cell.slot.previous. Characters added this
- ;   way can use an extra parameter:
- ;   - select: command that picks this character (MUGEN CMD syntax, commas
- ;     allowed). Characters sharing a command are picked at random.
+ ;   comma is optional). Characters added this way can use an extra 'select'
+ ;   parameter: command that picks this character (MUGEN CMD syntax, commas
+ ;   allowed). Characters sharing a command are picked at random.
  ;
  ; - unlock
  ;   IKEMEN feature: paramvalue is executed as Lua code condition, right after
  ;   new game mode is initiated and upon returning to main menu. If it evaluates
- ;   to boolean 'true' the character locked via 'hidden' parameter will become
- ;   selectable. On 'false' it will be hidden. Due to parameters syntax,
- ;   'unlock' has to be the very last parameter used in line (everything that
- ;   follows is treated as a pure Lua code). Default: true (if character is not
- ;   hidden, otherwise: false)
+ ;   to boolean 'true' the character becomes selectable. On 'false' it's locked:
+ ;   its cell can't be selected, and only the screenpack's [Select Info] cell.bg
+ ;   and cell.locked art is rendered there. Due to parameters syntax, 'unlock'
+ ;   has to be the very last parameter used in line (everything that follows is
+ ;   treated as a pure Lua code). Default: true.
  ;   https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#lua_unlock
  ;
  ;You can also add a randomize icon to the select screen. To do this, put the
@@ -178,7 +172,7 @@
  ;Examples:
  ; kfm, stages/mybg.def, includestage=0
  ; kfm, stages/mybg.def, arcadepath=data/arcade.lua
- ; kfm, stages/mybg.def, music=sound/song.mp3, order=3, ai=8, hidden=2
+ ; kfm, stages/mybg.def, music=sound/song.mp3, order=3, ai=8, hidden=1
  ; slot {
  ;      kfm, stages/mybg.def
  ;      SuaveDude, select=/s+a
@@ -222,19 +216,19 @@ randomselect
  ;   Multiple parameters of the same type may be defined; one will be chosen
  ;   at random. Unless stated otherwise, these rules also apply to other *.music
  ;   parameters.
-
+ ;
  ; - round<roundno>.music
  ;   IKEMEN feature: Music used at the start of the chosen round.
-
+ ;
  ; - final.music
  ;   IKEMEN feature: Music used at the start of the final round.
-
+ ;
  ; - life.music
  ;   IKEMEN feature: Music used when the player-controlled character has
  ;   (by default) less than 30% life during the deciding round (only affects
  ;   the side that is at risk of being defeated). Further adjustments are
  ;   available via the stage DEF file.
-
+ ;
  ; - victory.music
  ;   IKEMEN feature: Music that starts right after winner character scores the
  ;   final round K.O. and continues throughout the victory screen. Unlike other
@@ -248,23 +242,40 @@ randomselect
  ;   Stages can have multiple order parameters assigned at the same time.
  ;
  ; - slot
- ;   IKEMEN feature: Assigns multiple stages to a single stage select slot.
- ;   Enclose stage declarations in 'slot { ... }', one per line (a trailing
- ;   comma is optional).
- ;   Keys that cycle through the slot stages are set in the screenpack via
- ;   [Select Info] cell.slot.next and cell.slot.previous. Stages added this way
- ;   can use an extra parameter:
- ;   - select: command that picks this stage (MUGEN CMD syntax, commas
- ;     allowed). Stages sharing a command are picked at random.
+ ;   IKEMEN feature: Assigns multiple stages to a single cell of the
+ ;   [Stage Select Info] screen. Enclose stage declarations in 'slot { ... }',
+ ;   one per line (a trailing comma is optional). The legacy [Select Info] stage
+ ;   menu lists each stage of a slot on its own. Stages added this way can use an
+ ;   extra "select" parameter: command that picks this stage (MUGEN CMD syntax,
+ ;   commas allowed). Stages sharing a command are picked at random.
+ ;
+ ; - exclude
+ ;   IKEMEN feature: Set the paramvalue to 1 to leave this stage out of manual
+ ;   stage selection (stage menu and stage select screen grid). Excluded stages
+ ;   are not added to the random stage pool, but can still be used by character
+ ;   stage params and stage order.
+ ;
+ ; - hidden
+ ;   IKEMEN feature: Set the paramvalue to 1 to hide a stage, like characters:
+ ;   on the [Stage Select Info] screen the cursor can move to this cell and pick
+ ;   the stage, but nothing is rendered there (cursor included). The stage menu
+ ;   leaves hidden stages out. For a slot, its first stage that isn't excluded
+ ;   decides this.
  ;
  ; - unlock
  ;   IKEMEN feature: paramvalue is executed as Lua code condition, right after
  ;   new game mode is initiated and upon returning to main menu. If it evaluates
- ;   to boolean 'true' the stage will become manually selectable. On 'false' it
- ;   will be hidden. Due to parameters syntax, 'unlock' has to be the very last
- ;   parameter used in line (everything that follows is treated as a pure Lua
- ;   code). Default: true.
+ ;   to boolean 'true' the stage will become manually selectable. On 'false' it's
+ ;   locked: the stage menu leaves it out, and on the [Stage Select Info] screen
+ ;   its cell can't be selected and only the screenpack's cell.bg and cell.locked
+ ;   art is rendered there. Due to parameters syntax, 'unlock' has to be the very
+ ;   last parameter used in line (everything that follows is treated as a pure
+ ;   Lua code). Default: true.
  ;   https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#lua_unlock
+ ;
+ ;On the [Stage Select Info] screen, stages fill the grid cells in the order
+ ;listed here, one cell per stage or slot. Put the word "randomselect" on a line
+ ;of its own to add a random stage cell.
  ;
  ;Examples:
  ; stages/mybg.def, music=sound/song.mp3, music=sound/song2.mp3
@@ -276,6 +287,7 @@ randomselect
  ;
  ;Insert your stages below.
 
+randomselect
 slot {
     stages/stage1.def
     stages/stage0.def
