@@ -2,119 +2,9 @@
 noDuplicatePal = 0
 
 [PaletteDef]
-group = 0
-number = 0
-file = 0-0.act
-
-[PaletteDef]
-group = 100
-number = 0
-file = 100-0.act
-
-[PaletteDef]
-group = 100
-number = 1
-file = 100-1.act
-
-[PaletteDef]
-group = 100
-number = 2
-file = 100-2.act
-
-[PaletteDef]
-group = 102
-number = 0
-file = 102-0.act
-
-[PaletteDef]
-group = 102
-number = 1
-file = 102-1.act
-
-[PaletteDef]
-group = 102
-number = 2
-file = 102-2.act
-
-[PaletteDef]
-group = 110
-number = 0
-file = 110-0.act
-
-[PaletteDef]
-group = 111
-number = 0
-file = 111-0.act
-
-[PaletteDef]
-group = 150
-number = 0
-file = 150-0.act
-
-[PaletteDef]
-group = 151
-number = 0
-file = 151-0.act
-
-[PaletteDef]
-group = 160
-number = 0
-file = 160-0.act
-
-[PaletteDef]
-group = 170
-number = 0
-file = 170-0.act
-
-[PaletteDef]
-group = 180
-number = 0
-file = 180-0.act
-
-[PaletteDef]
-group = 190
-number = 0
-file = 190-0.act
-
-[PaletteDef]
-group = 181
-number = 0
-file = 181-0.act
-
-[PaletteDef]
-group = 182
-number = 0
-file = 182-0.act
-
-[PaletteDef]
-group = 192
-number = 0
-file = 192-0.act
-
-[PaletteDef]
-group = 200
-number = 0
-file = 200-0.act
-
-[PaletteDef]
-group = 201
-number = 0
-file = 201-0.act
-
-[PaletteDef]
-group = 202
-number = 0
-file = 202-0.act
-
-[PaletteDef]
 group = 203
 number = 0
 file = 203-0.act
-
-[PaletteDef]
-group = 204
-number = 0
-file = 204-0.act
 
 [PaletteDef]
 group = 300
@@ -127,144 +17,9 @@ number = 0
 file = 400-0.act
 
 [PaletteDef]
-group = 500
-number = 0
-file = 500-0.act
-
-[PaletteDef]
-group = 600
-number = 0
-file = 600-0.act
-
-[PaletteDef]
 group = 700
 number = 0
 file = 700-0.act
-
-[PaletteDef]
-group = 900
-number = 0
-file = 900-0.act
-
-[PaletteDef]
-group = 0
-number = 1
-file = 0-1.act
-
-[PaletteDef]
-group = 0
-number = 2
-file = 0-2.act
-
-[PaletteDef]
-group = 0
-number = 3
-file = 0-3.act
-
-[PaletteDef]
-group = 0
-number = 4
-file = 0-4.act
-
-[PaletteDef]
-group = 0
-number = 5
-file = 0-5.act
-
-[PaletteDef]
-group = 0
-number = 6
-file = 0-6.act
-
-[PaletteDef]
-group = 0
-number = 7
-file = 0-7.act
-
-[PaletteDef]
-group = 0
-number = 8
-file = 0-8.act
-
-[PaletteDef]
-group = 0
-number = 9
-file = 0-9.act
-
-[PaletteDef]
-group = 0
-number = 10
-file = 0-10.act
-
-[PaletteDef]
-group = 0
-number = 11
-file = 0-11.act
-
-[PaletteDef]
-group = 0
-number = 12
-file = 0-12.act
-
-[PaletteDef]
-group = 0
-number = 13
-file = 0-13.act
-
-[PaletteDef]
-group = 0
-number = 14
-file = 0-14.act
-
-[PaletteDef]
-group = 0
-number = 15
-file = 0-15.act
-
-[PaletteDef]
-group = 0
-number = 16
-file = 0-16.act
-
-[PaletteDef]
-group = 0
-number = 17
-file = 0-17.act
-
-[PaletteDef]
-group = 0
-number = 18
-file = 0-18.act
-
-[PaletteDef]
-group = 0
-number = 19
-file = 0-19.act
-
-[PaletteDef]
-group = 0
-number = 20
-file = 0-20.act
-
-[PaletteDef]
-group = 0
-number = 21
-file = 0-21.act
-
-[PaletteDef]
-group = 0
-number = 22
-file = 0-22.act
-
-[PaletteDef]
-group = 0
-number = 23
-file = 0-23.act
-
-[PaletteDef]
-group = 0
-number = 24
-file = 0-24.act
 
 [SpriteDef]
 group = 0
@@ -413,32 +168,16 @@ file = 102-1.png
 [SpriteDef]
 group = 110
 image = 0
-xaxis = 0
-yaxis = 0
+xaxis = 4
+yaxis = 4
 flags = 0
 file = 110-0.png
 
 [SpriteDef]
-group = 110
-image = 1
-xaxis = 0
-yaxis = 0
-flags = 0
-file = 110-1.png
-
-[SpriteDef]
-group = 110
-image = 2
-xaxis = 0
-yaxis = 0
-flags = 0
-file = 110-2.png
-
-[SpriteDef]
 group = 111
 image = 0
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
 file = 111-0.png
 
@@ -453,66 +192,218 @@ file = 112-0.png
 [SpriteDef]
 group = 113
 image = 0
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
 file = 113-0.png
 
 [SpriteDef]
-group = 113
+group = 114
+image = 0
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 114-0.png
+
+[SpriteDef]
+group = 114
 image = 1
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-1.png
+file = 114-1.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 2
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-2.png
+file = 114-2.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 3
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-3.png
+file = 114-3.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 4
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-4.png
+file = 114-4.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 5
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-5.png
+file = 114-5.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 6
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-6.png
+file = 114-6.png
 
 [SpriteDef]
-group = 113
+group = 114
 image = 7
-xaxis = -43
-yaxis = -4
+xaxis = 0
+yaxis = 0
 flags = 0
-file = 113-7.png
+file = 114-7.png
+
+[SpriteDef]
+group = 120
+image = 0
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-0.png
+
+[SpriteDef]
+group = 120
+image = 1
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-1.png
+
+[SpriteDef]
+group = 120
+image = 2
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-2.png
+
+[SpriteDef]
+group = 120
+image = 3
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-3.png
+
+[SpriteDef]
+group = 120
+image = 4
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-4.png
+
+[SpriteDef]
+group = 120
+image = 5
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-5.png
+
+[SpriteDef]
+group = 120
+image = 6
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-6.png
+
+[SpriteDef]
+group = 120
+image = 7
+xaxis = 4
+yaxis = 4
+flags = 0
+file = 120-7.png
+
+[SpriteDef]
+group = 130
+image = 0
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 130-0.png
+
+[SpriteDef]
+group = 131
+image = 0
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 131-0.png
+
+[SpriteDef]
+group = 132
+image = 0
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-0.png
+
+[SpriteDef]
+group = 132
+image = 1
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-1.png
+
+[SpriteDef]
+group = 132
+image = 2
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-2.png
+
+[SpriteDef]
+group = 132
+image = 3
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-3.png
+
+[SpriteDef]
+group = 132
+image = 4
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-4.png
+
+[SpriteDef]
+group = 132
+image = 5
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-5.png
+
+[SpriteDef]
+group = 132
+image = 6
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-6.png
+
+[SpriteDef]
+group = 132
+image = 7
+xaxis = 0
+yaxis = 0
+flags = 0
+file = 132-7.png
 
 [SpriteDef]
 group = 150
@@ -553,6 +444,14 @@ xaxis = -13
 yaxis = -18
 flags = 0
 file = 151-3.png
+
+[SpriteDef]
+group = 152
+image = 0
+xaxis = -22
+yaxis = -18
+flags = 0
+file = 152-0.png
 
 [SpriteDef]
 group = 155
@@ -2810,3 +2709,11 @@ xaxis = 0
 yaxis = 0
 flags = 0
 file = 1100-0.png
+
+[SpriteDef]
+group = 1200
+image = 0
+xaxis = 2
+yaxis = 2
+flags = 0
+file = 1200-0.png
