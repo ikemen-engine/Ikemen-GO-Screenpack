@@ -26,6 +26,8 @@ localcoord = 1280,720       ;Local coordinate space width and height (new in MUG
 ;----------------------------
 [Mouse]
 enabled = 1
+; Pointer drawn in menus, tip at the sprite axis. Comment out for the system cursor.
+cursor.spr = 1200,0
 
 ;----------------------------
 ;Directories are checked in this order:
@@ -159,6 +161,7 @@ footer.info.font = 8, 0, 0, 191, 191, 191
 footer.info.offset = 640, 716
 footer.info.scale = 1.0, 1.0
 footer.info.text = Press <key:F1> or hold <action:menu.cancel> for info
+;footer.info.text = Press <key:F1> or hold <virtual:BACK> for info
 
 footer.version.font = 8, 0, -1, 191, 191, 191
 footer.version.offset = 1271, 716
@@ -199,11 +202,12 @@ hint.scale = 1.0, 1.0
 menu.hint.font = 0, 0, 0, 191, 191, 191
 menu.hint.offset = 640, 693
 menu.hint.scale = 1.0, 1.0
-
-menu.item.delete.action = Y, MOUSE:X2
-menu.item.rename.action = X, MOUSE:X1
-menu.done.action = A, MOUSE:LEFT
-menu.cancel.action = B, MOUSE:RIGHT
+;menu.hint.text.menuarcade = Single-player arcade modes.
+;menu.hint.text.menuversus = Single-player versus modes.
+menu.hint.text.menupractice = Practice and training modes.
+menu.hint.text.menumission = Challenge and endurance modes.
+menu.hint.text.menuwatch = CPU and replay viewing modes.
+menu.hint.text.menunetwork = Online netplay modes.
 
 ; Flexible submenu grouping.
 ;Full documentation of this feature is available on Ikemen GO features wiki
@@ -212,18 +216,10 @@ menu.cancel.action = B, MOUSE:RIGHT
 menu.itemname.teamcoop = 
 menu.itemname.survivalcoop = 
 
-; Submenu: Arcade
-menu.itemname.menuarcade = ARCADE
-menu.itemname.menuarcade.arcade = SINGLE MODE
-menu.itemname.menuarcade.teamarcade = TEAM ARCADE
-menu.itemname.menuarcade.back = BACK
-
-; Submenu: Versus
-menu.itemname.menuversus = VS MODE
-menu.itemname.menuversus.versus = 1P VS 2P
-menu.itemname.menuversus.teamversus = TEAM VERSUS
-menu.itemname.menuversus.freebattle = QUICK MATCH
-menu.itemname.menuversus.back = BACK
+menu.itemname.arcade = ARCADE
+menu.itemname.versus = VS MODE
+menu.itemname.teamarcade = TEAM ARCADE
+menu.itemname.teamversus = TEAM VS
 
 ; Submenu: Story Mode
 menu.itemname.storymode = STORY MODE
@@ -376,6 +372,9 @@ overlay.alpha = 0, 128
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
 
 ;----------------------------
 [Infobox Text]
@@ -407,6 +406,8 @@ cell.bg.scale = .25,.25
 cell.random.spr = 151,0            ;Icon for random select (don't use animation)
 cell.random.switchtime = 4         ;Time to wait before changing to another random portrait
 cell.random.scale = .25,.25
+cell.locked.spr = 152,0            ;Padlock drawn over cell.bg on characters locked by select.def unlock
+cell.locked.scale = .25,.25
 p1.cursor.tween.factor = 0.5, 0.5
 p1.cursor.startcell = 0,0
 p1.cursor.active.anim = 160
@@ -559,9 +560,9 @@ cell.slot.facing = 1
 cell.slot.scale = .25,.25
 cell.slot.layerno = 2
 
-;Char Slot Swap Sound
-p1.swap.snd = 100, 0
-p2.swap.snd = 100, 0
+;Char Slot Change Sound
+p1.slot.snd = 100, 0
+p2.slot.snd = 100, 0
 
 ;Main big portraits
 p1.face.anim = 0                   ;Animated portraits
@@ -711,22 +712,28 @@ stage.layerno = 2
 stage.portrait.spr = 9000,1
 stage.portrait.offset = -121, -141
 stage.portrait.scale = 0.25, 0.25
-stage.portrait.bg.anim = 110
-;stage.portrait.bg.spr = 
-stage.portrait.bg.offset = -163, -144
-stage.portrait.bg.scale = 1.0, 1.0
+stage.portrait.bg.spr = 110,0
+stage.portrait.bg.offset = -121, -141
+stage.portrait.bg.scale = 0.5, 0.5
 stage.portrait.bg.layerno = 2
-;stage.portrait.random.anim = 113
+;stage.portrait.random.anim = 114
 stage.portrait.random.spr = 111,0
-stage.portrait.random.offset = -163, -144
-stage.portrait.random.scale = 1.0, 1.0
+stage.portrait.random.offset = -121, -141
+stage.portrait.random.scale = 0.5, 0.5
+stage.portrait.random.window = 519, 566, 759, 666
 stage.portrait.random.layerno = 2
 ; stage.portrait.loading.spr = 
-stage.portrait.loading.anim = 113
-stage.portrait.loading.offset = -163, -144
-stage.portrait.loading.scale = 1.0, 1.0
+stage.portrait.loading.anim = 114
+stage.portrait.loading.offset = -121, -141
+stage.portrait.loading.scale = 0.5, 0.5
+stage.portrait.loading.window = 519, 566, 759, 666
 stage.portrait.loading.layerno = 2
-stage.portrait.window = 521, 567, 759, 665
+stage.portrait.missing.spr = 113,0
+stage.portrait.missing.offset = -121, -141
+stage.portrait.missing.scale = 0.5, 0.5
+stage.portrait.missing.window = 519, 566, 759, 666
+stage.portrait.missing.layerno = 2
+stage.portrait.window = 519, 566, 759, 666
 stage.portrait.layerno = 2
 
 ;Stage Slot Indicator
@@ -737,9 +744,6 @@ stage.portrait.slot.facing = 1
 stage.portrait.slot.angle = 0
 stage.portrait.slot.scale = 0.11, 0.11
 stage.portrait.slot.layerno = 2
-
-;Stage Slot Swap Sound
-stage.swap.snd = 100, 0
 
 ;Record
 record.font = 3,0,0
@@ -881,43 +885,22 @@ p2.palmenu.cancel.snd = 100, 2
 ; 3 - Palette menu enabled. Initial selected palette corresponds to key pressed + keymap (a = 4, x = 1, etc for Kung Fu Man)
 palette.select = 1
 
-hint.text = <action:cell.up,cell.down,cell.left,cell.right>Select  <action:palette>Confirm  <action:cancel>Back  <action:exit>Exit
-hint.slot.text = <action:cell.up,cell.down,cell.left,cell.right>Select  <action:cell.slot.previous><action:cell.slot.next>Slot  <action:palette>Confirm  <action:cancel>Back  <action:exit>Exit
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
 
-p1.teammenu.done.action = A, MOUSE:LEFT
-p1.teammenu.cancel.action = B, MOUSE:RIGHT
-p1.palmenu.done.action = A, MOUSE:LEFT
-p1.palmenu.cancel.action = B, MOUSE:RIGHT
-
-p2.teammenu.done.action = A, MOUSE:LEFT
-p2.teammenu.cancel.action = B, MOUSE:RIGHT
-p2.palmenu.done.action = A, MOUSE:LEFT
-p2.palmenu.cancel.action = B, MOUSE:RIGHT
-
-done.action = A, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
-exit.action = BACK
-
-palette.action = A, MOUSE:LEFT
-palette.shift.action = 
-
-[Begin Action 110]
-110,0, 0,0, 8
-110,1, 0,0, 8
-110,2, 0,0, 8
-
-[Begin Action 113]
-113,0, 0,0, 4
-113,1, 0,0, 4
-113,2, 0,0, 4
-113,3, 0,0, 4
-113,4, 0,0, 4
-113,5, 0,0, 4
-113,6, 0,0, 4
-113,7, 0,0, 4
+[Begin Action 114] ;Stage loading
+114,0, 0,0, 4
+114,1, 0,0, 4
+114,2, 0,0, 4
+114,3, 0,0, 4
+114,4, 0,0, 4
+114,5, 0,0, 4
+114,6, 0,0, 4
+114,7, 0,0, 4
 
 [Begin Action 151]
 LoopStart
@@ -983,6 +966,16 @@ Interpolate Scale
 159,5, 0,0, 3
 159,6, 0,0, 3
 159,7, 0,0, 3
+
+[Begin Action 120] ;Stage select cursor
+120,0, 0,0, 3
+120,1, 0,0, 3
+120,2, 0,0, 3
+120,3, 0,0, 3
+120,4, 0,0, 3
+120,5, 0,0, 3
+120,6, 0,0, 3
+120,7, 0,0, 3
 
 [Begin Action 160] ;P1 active cursor
 160,0, 0,0, 3
@@ -1092,6 +1085,117 @@ window = 0,0, 1279,959
 mask = 1
 
 ;----------------------------
+;Stage Select screen definition
+[Stage Select Info]
+; Stage select screen after character select, instead of the stage menu
+enabled = 1
+fadein.time = 10
+fadeout.time = 10
+
+title.offset = 640,48
+title.font = 4,0,0
+title.text = STAGE SELECT
+title.layerno = 2
+
+; 9000,1 stage portraits are 240x100 at scale 0.25, cells show them at half that size (120x50).
+rows = 4
+columns = 8
+wrapping = 1
+pos = 146,395
+showemptyboxes = 1
+; Stage art (111,0, 112,0, 113,0, 114) is 480x200, twice the 240x100 portrait size.
+; Cells show it at 0.25 (120x50), the preview at 1.0.
+cell.size = 120,50
+cell.spacing = 2,2
+
+; Cell frame, random cell, locked stage padlock and the slot icon of stage slots
+cell.bg.spr = 110,0
+cell.bg.scale = 0.25,0.25
+cell.random.spr = 111,0
+cell.random.scale = 0.25,0.25
+cell.locked.spr = 112,0
+cell.locked.scale = 0.25,0.25
+cell.slot.anim = 158
+cell.slot.offset = 20,-1
+cell.slot.layerno = 2
+
+; 1 keeps the cursor on cursor.startcell and scrolls the stages through it
+scroll.enabled = 0
+; Number of stages before the one the screen starts on
+scroll.start = 0
+
+; Page arrows, shown when more stages than cells are defined
+page.enabled = 1
+page.previous.arrow.spr = 400,0
+page.previous.arrow.offset = 984,-2
+page.next.arrow.spr = 401,0
+page.next.arrow.offset = 984,195
+
+; A single cursor shared by all players, green like the P3 cursor
+cursor.startcell = 0,0
+cursor.tween.factor = 0.5,0.5
+cursor.active.anim = 120
+cursor.active.scale = 0.5,0.5
+cursor.done.spr = 120,0
+cursor.done.scale = 0.5,0.5
+cursor.move.snd = 100,0
+
+; Stage portraits in the cells, with a loading animation until the stage is ready
+portrait.spr = 9000,1
+portrait.offset = 0,0
+portrait.scale = 0.125,0.125
+portrait.loading.anim = 114
+portrait.loading.scale = 0.25,0.25
+; Shown on cells of stages without a 9000,1 portrait
+portrait.missing.spr = 113,0
+portrait.missing.scale = 0.25,0.25
+
+; Preview of the stage under the cursor (480x200) in the 110,0 frame, drawn below the cells
+stage.pos = 640,129
+stage.offset = 0,250
+stage.font = 3,0,0
+stage.text = %s
+stage.random.text = Random
+stage.active.font = 3,0,0
+stage.active2.font = 3,0,0, 200,256,200
+stage.done.font = 3,0
+stage.layerno = 2
+stage.done.snd = 100,1
+stage.slot.snd = 100,0
+stage.portrait.spr = 9000,1
+stage.portrait.offset = -240,0
+stage.portrait.scale = 0.5,0.5
+stage.portrait.bg.spr = 110,0
+stage.portrait.bg.offset = -240,0
+stage.portrait.random.spr = 111,0
+stage.portrait.random.offset = -240,0
+stage.portrait.loading.anim = 114
+stage.portrait.loading.offset = -240,0
+stage.portrait.missing.spr = 113,0
+stage.portrait.missing.offset = -240,0
+; Slot icon over the preview while the stage shares a select.def slot
+stage.portrait.slot.anim = 156
+stage.portrait.slot.offset = 122,49
+stage.portrait.slot.scale = 0.2,0.2
+stage.portrait.slot.layerno = 2
+
+cancel.snd = 100,2
+
+; Button hints line
+hint.font = 0,0,0
+hint.offset = 640,663
+hint.scale = 1.0,1.0
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
+
+;----------------------------
+;Stage Select screen background
+;[StageSelectBGdef]
+
+; If commented out defaults to [SelectBGdef]
+
+;----------------------------
 ;VS screen definition
 [VS Screen]
 time = 390                   ;Time to show screen
@@ -1140,7 +1244,7 @@ p2.name.offset = 1260,615
 p2.name.font = 3,0,-1
 p2.name.spacing = -15,25
 
-orderselect.enabled = 1
+order.enabled = 1
 
 ;Order icons
 ; Icon elements are rendered on top of portraits, with positioning affected
@@ -1301,25 +1405,32 @@ stage.scale = 0.6, 0.6
 stage.portrait.spr = 9000,1
 stage.portrait.offset = -121, -141
 stage.portrait.scale = 0.25, 0.25
-stage.portrait.bg.spr = 112,0
-;stage.portrait.bg.spr = 
-stage.portrait.bg.offset = -163, -144
+; 130,0 frame, 131,0 missing art and 132 loading anim: the original versus art split up, same position as before
+stage.portrait.bg.spr = 130,0
+stage.portrait.bg.offset = -124, -144
 stage.portrait.bg.scale = 1.0, 1.0
+stage.portrait.missing.spr = 131,0
+stage.portrait.missing.offset = -120, -140
+stage.portrait.missing.scale = 1.0, 1.0
+stage.portrait.missing.window = 521, 567, 759, 665
+stage.portrait.loading.anim = 132
+stage.portrait.loading.offset = -120, -140
+stage.portrait.loading.window = 521, 567, 759, 665
 stage.portrait.window = 521, 567, 759, 665
 
 ;Order timer
 ; Change timer.count to positive number to enable order selection timer
-timer.offset = 639,550
-timer.font = 5,0, 0, 255,255,242
-timer.scale = 1.0, 1.0
-timer.text = %i
-timer.count = 40
-timer.framespercount = 6
-timer.displaytime = 0
+order.timer.offset = 639,550
+order.timer.font = 5,0, 0, 255,255,242
+order.timer.scale = 1.0, 1.0
+order.timer.text = %i
+order.timer.count = 40
+order.timer.framespercount = 6
+order.timer.displaytime = 0
 
 ; Time to maintain versus screen after both sides confirm their order
 ; (in which order parameters are rendered using optional done variants)
-done.time = 180
+order.done.time = 180
 
 ; Anim/text rendered during background loading
 loading.anim = 600
@@ -1342,10 +1453,9 @@ loading.storyboard =
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-
-done.action = A, MOUSE:LEFT
-skip.action = START, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
 
 ; Loading
 [Begin Action 600]
@@ -1434,6 +1544,16 @@ layerno = 1    ;Front
 start = 18,38
 velocity = -.125,0
 
+[Begin Action 132] ;Versus screen stage loading
+132,0, 0,0, 4
+132,1, 0,0, 4
+132,2, 0,0, 4
+132,3, 0,0, 4
+132,4, 0,0, 4
+132,5, 0,0, 4
+132,6, 0,0, 4
+132,7, 0,0, 4
+
 [Begin Action 200]
 Interpolate Scale
 Interpolate Scale
@@ -1472,6 +1592,7 @@ enabled = 1               ;Set to 1 to enable demo mode, 0 to disable
 select.title = DEMO MODE  ;Title displayed on the select screen during demo mode
 select.enabled = 1        ;Set to 1 to display select screen, 0 to disable
 vsscreen.enabled = 1      ;Set to 1 to display versus screen, 0 to disable
+stagescreen.enabled = 1   ;Set to 1 to display stage select screen, 0 to disable
 fadein.time = 50          ;Duration of the fade-in effect
 fadein.col = 0, 0, 0      ;Color of the fade-in
 fadeout.time = 50         ;Duration of the fade-out effect
@@ -1569,9 +1690,6 @@ counter.end.snd = 900, 10
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-
-done.action = A, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
 
 ; Countdown
 [Begin Action 900]
@@ -1893,9 +2011,6 @@ hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
 
-done.action = A, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
-
 ;----------------------------
 ;Victory screen background
 [VictoryBGdef]
@@ -2062,8 +2177,6 @@ hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
 
-done.action = A, B, MOUSE:LEFT, MOUSE:RIGHT
-
 ;----------------------------
 ;Win screen background
 [WinBGdef]
@@ -2104,8 +2217,6 @@ hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
 
-done.action = A, B, MOUSE:LEFT, MOUSE:RIGHT
-
 ;----------------------------
 ;Survival mode results screen background
 [SurvivalResultsBGdef]
@@ -2126,8 +2237,6 @@ winstext.layerno = 2
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-
-done.action = A, B, MOUSE:LEFT, MOUSE:RIGHT
 
 ;----------------------------
 ;Time Attack results screen background
@@ -2190,13 +2299,9 @@ menu.title.uppercase = 1
 menu.valuename.none = None
 menu.valuename.random = Random
 menu.valuename.default = Default
-menu.valuename.esc = (Esc)
-menu.valuename.page = (Tab)
 menu.valuename.nokey = Not used
-menu.valuename.yes = Yes
-menu.valuename.no = No
-menu.valuename.enabled = Enabled
-menu.valuename.disabled = Disabled
+menu.valuename.on = Yes
+menu.valuename.off = No
 
 cursor.move.snd = 100, 0
 cursor.done.snd = 100, 1
@@ -2209,16 +2314,6 @@ hint.scale = 1.0, 1.0
 menu.hint.font = 0, 0, 0, 191, 191, 191
 menu.hint.offset = 640, 693
 menu.hint.scale = 1.0, 1.0
-
-menu.hint.warn.font = 0, 0, 0, 247, 0, 0
-menu.hint.warn.offset = 640, 693
-menu.hint.warn.scale = 1.0, 1.0
-
-menu.done.action = A, MOUSE:LEFT
-menu.cancel.action = B, MOUSE:RIGHT
-; Rename and delete the highlighted custom setup on Use Setup.
-menu.item.rename.action = A, MOUSE:X1
-menu.item.delete.action = Y, MOUSE:X2
 
 ; If custom menus are not declared, default option screen layout is loaded.
 ; Refer to system.base.def for an example how to modify option screen menus.
@@ -2259,22 +2354,22 @@ mask = 1
 pos = 193, 264
 key.size = 84, 66
 key.spacing = 6, 9
-boxbg.coords = 9, 9, 9, 9
-boxbg.col = 0, 0, 0
+boxbg.coords = 9, 153, 9, 9
+boxbg.col = 24, 30, 42
 title.font = 0, 0, 1, 191, 191, 191
-title.offset = 193, 132
+title.offset = 205, 144
 title.scale = 1.0, 1.0
 timer.font = 0, 0, -1
-timer.offset = 1087, 132
+timer.offset = 1072, 144
 timer.scale = 1.0, 1.0
 text.bg.col = 10, 15, 25
-text.bg.window = 184, 162, 1096, 234
+text.bg.window = 193, 171, 1087, 237
 text.font = 0, 0, 1
-text.offset = 196, 213
+text.offset = 205, 213
 text.scale = 1.0, 1.0
-text.window = 196, 165, 1084, 231
+text.window = 205, 174, 1075, 234
 text.cursor.font = 0, 0, 1, 75, 151, 231
-text.cursor.window = 196, 165, 1090, 231
+text.cursor.window = 205, 174, 1081, 234
 key.font = 0, 0, 0
 key.offset = 0, 9
 key.scale = 1.0, 1.0
@@ -2303,7 +2398,6 @@ prompt.scale = 1.0, 1.0
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-hint.warn.font = 0, 0, 0, 247, 0, 0
 control.lt.offset = 437, 236
 control.lt.scale = 0.6, 0.6
 control.rt.offset = 767, 236
@@ -2450,11 +2544,6 @@ hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
 
-menu.item.delete.action = Y, MOUSE:X2
-menu.item.rename.action = X, MOUSE:X1
-menu.done.action = A, MOUSE:LEFT
-menu.cancel.action = B, MOUSE:RIGHT
-
 ;----------------------------
 ;Replay select screen background
 [ReplayBGdef]
@@ -2553,12 +2642,6 @@ hint.scale = 1.0, 1.0
 menu.hint.font = 0, 0, 0, 191, 191, 191
 menu.hint.offset = 640, 693
 menu.hint.scale = 1.0, 1.0
-
-menu.done.action = A, MOUSE:LEFT
-menu.cancel.action = B, MOUSE:RIGHT
-; Held during a match to open the menu; holdtime is in frames. Esc always opens it at once, for P1.
-open.action = BACK
-open.holdtime = 30
 
 movelist.menu.pos = 205, 99
 movelist.menu.boxcursor.coords = -15, -30, 884, 11
@@ -2663,9 +2746,6 @@ credits.scale = 1.0, 1.0
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-
-menu.done.action = A, MOUSE:LEFT
-menu.cancel.action = B, MOUSE:RIGHT
 
 ; Flexible submenu grouping.
 ;Full documentation of this feature is available on Ikemen GO features wiki
@@ -2867,9 +2947,6 @@ hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
 
-done.action = A, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
-
 [Begin Action 700]
 700,0, -425,0, 1, ,AS192D64
 700,0, -400,0, 1, ,AS192D64
@@ -3006,7 +3083,6 @@ timer.scale = 2, 2
 timer.text = %i
 timer.count = 30
 timer.framespercount = 60
-timer.displaytime = 10
 window.width = 900
 window.margins.y = 60, 3
 window.visibleitems = 10
@@ -3021,8 +3097,6 @@ glyphs = A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X,
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
-
-done.action = A, B, MOUSE:LEFT
 
 ;----------------------------
 ;Hiscore screen background
@@ -3072,6 +3146,9 @@ cancel.snd = 100, 2
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
 
 ;----------------------------
 ;Bezel definition
@@ -3085,10 +3162,6 @@ fade = 0
 [Side Select Info]
 enabled = 1
 
-done.action = A, MOUSE:LEFT
-cancel.action = B, MOUSE:RIGHT
-exit.action = BACK
-
 window.visibleitems = 5
 
 title.font = 4, 0, 0
@@ -3098,17 +3171,17 @@ title.scale = 1.0, 1.0
 title.unassigned.font = 3, 0, 0
 title.unassigned.offset = 640, 140
 title.unassigned.scale = 0.66, 0.66
-title.unassigned.text = 
+;title.unassigned.text = 
 
 title.p1.font = 3, 0, 0
 title.p1.offset = 316, 140
 title.p1.scale = 0.66, 0.66
-title.p1.text = Team 1
+;title.p1.text = Team 1
 
 title.p2.font = 3, 0, 0
 title.p2.offset = 964, 140
 title.p2.scale = 0.66, 0.66
-title.p2.text = Team 2
+;title.p2.text = Team 2
 
 ; Rows are drawn at pos + item.offset + n * item.spacing, in screenpack localcoord.
 item.offset = 0, 222
@@ -3117,56 +3190,43 @@ item.spacing = 0, 95
 item.unassigned.font = 7, 0, 0
 item.unassigned.offset = 640, 0
 item.unassigned.scale = 1.0, 1.0
-item.unassigned.text = <controllericon>\nSetup: %setup
+;item.unassigned.text = <controllericon>\nSetup: %setup
 item.unassigned.trans = add
 item.unassigned.alpha = 64, 192
 	
 item.unassigned.active.font = 7, 0, 0
 item.unassigned.active.offset = 640, 0
 item.unassigned.active.scale = 1.0, 1.0
-item.unassigned.active.text = <controllericon>\nSetup: %setup
+;item.unassigned.active.text = <controllericon>\nSetup: %setup
 item.unassigned.active.trans = default
 item.unassigned.active.alpha = 
+
+item.unassigned.conflict.font = 7, 0, 0
+item.unassigned.conflict.offset = 640, 0
+item.unassigned.conflict.scale = 1.0, 1.0
+;item.unassigned.conflict.text = <controllericon>\nSetup: <color:FF0000>%setup</>
+item.unassigned.conflict.trans = add
+item.unassigned.conflict.alpha = 64, 192
 
 item.p1.font = 7, 0, 0, 191, 191, 191
 item.p1.offset = 316, 0
 item.p1.scale = 1.0, 1.0
-item.p1.text = 
+;item.p1.text = 
 
 item.p1.active.font = 7, 0, 0, 255, 255, 255
 item.p1.active.offset = 316, 0
 item.p1.active.scale = 1.0, 1.0
-item.p1.active.text = <controllericon>\nSetup: %setup
-
-item.p1.done.font = 7, 0, 0, 191, 191, 191
-item.p1.done.offset = 316, 0
-item.p1.done.scale = 1.0, 1.0
-item.p1.done.text = <controllericon>\nREADY!
-
-item.p1.done.active.font = 7, 0, 0, 255, 255, 255
-item.p1.done.active.offset = 316, 0
-item.p1.done.active.scale = 1.0, 1.0
-item.p1.done.active.text = <controllericon>\nREADY!
+;item.p1.active.text = <controllericon>\nSetup: %setup
 
 item.p2.font = 7, 0, 0, 191, 191, 191
 item.p2.offset = 964, 0
 item.p2.scale = 1.0, 1.0
-item.p2.text = 
+;item.p2.text = 
 
 item.p2.active.font = 7, 0, 0, 255, 255, 255
 item.p2.active.offset = 964, 0
 item.p2.active.scale = 1.0, 1.0
-item.p2.active.text = <controllericon>\nSetup: %setup
-
-item.p2.done.font = 7, 0, 0, 191, 191, 191
-item.p2.done.offset = 964, 0
-item.p2.done.scale = 1.0, 1.0
-item.p2.done.text = <controllericon>\nREADY!
-
-item.p2.done.active.font = 7, 0, 0, 255, 255, 255
-item.p2.done.active.offset = 964, 0
-item.p2.done.active.scale = 1.0, 1.0
-item.p2.done.active.text = <controllericon>\nREADY!
+;item.p2.active.text = <controllericon>\nSetup: %setup
 
 ; Arrows beside a row, shown when left or right can move that device.
 item.unassigned.arrow.left.spr = 403, 0
@@ -3185,6 +3245,9 @@ item.p2.arrow.left.scale = 1.0, 1.0
 hint.font = 0, 0, 0
 hint.offset = 640, 663
 hint.scale = 1.0, 1.0
+hint2.font = 0, 0, 0, 191, 191, 191
+hint2.offset = 640, 693
+hint2.scale = 1.0, 1.0
 
 ;----------------------------
 ;Side Select screen background
