@@ -1,57 +1,19 @@
-//When converting to SPV, specify version 450
+// When converting to SPV, specify version 450
 //#version 450 core
+// Vulkan build command (needs sprite_lib.frag.glsl from Ikemen GO's src/shaders):
+//   glslc -fshader-stage=frag -std=450core -I <Ikemen GO src/shaders folder> wobble.frag -o wobble.frag.spv
 
+// Custom shaders must declare the engine uniforms in the same layout as the engine, or Vulkan reads them from the wrong place
+// Including the sprite library keeps them in sync, even though this shader draws the grabbed screen instead of the sprite
+#include "sprite_lib.frag.glsl"
+
+// Naming bgl_RenderedTexture tells the engine to copy the screen for this shader (GrabPass)
 #if __VERSION__ >= 450
 	// VULKAN PATH
-	#define COMPAT_TEXTURE texture
-	layout(binding = 1) uniform UniformBufferObject  {
-		vec4 x1x2x4x3;
-		vec4 tint;
-		vec3 add;
-		vec3 mult;
-		float alpha, gray, hue;
-		int mask;
-		bool isFlat, isRgba, isTrapez, neg;
-		float iTime;
-		vec2 iResolution;
-		float aspectRatio;
-	};
-	layout(push_constant, std430) uniform u {
-		vec4 palUV;
-		float param[16];
-	};
-	layout(binding = 2) uniform sampler2D tex;
-	layout(binding = 3) uniform sampler2D pal;
 	layout(binding = 4) uniform sampler2D bgl_RenderedTexture; // GrabPass
-	layout(location = 0) in vec2 texcoord;
-	layout(location = 0) out vec4 FragColor;
 #else
 	// OPENGL / GLES PATH
-	#define COMPAT_VARYING in
-	#define COMPAT_TEXTURE texture
-	#ifdef GL_ES
-		precision highp float;
-		precision highp int;
-	#endif
-	out vec4 FragColor;
-	
-	uniform sampler2D tex;
-	uniform sampler2D pal;
 	uniform sampler2D bgl_RenderedTexture; // GrabPass
-	
-	uniform vec4 x1x2x4x3;
-	uniform vec4 tint;
-	uniform vec3 add, mult;
-	uniform float alpha, gray, hue;
-	uniform int mask;
-	uniform bool isFlat, isRgba, isTrapez, neg;
-
-	uniform float param[16];
-
-	uniform float iTime;
-	uniform vec2 iResolution;
-	uniform float aspectRatio;
-	COMPAT_VARYING vec2 texcoord;
 #endif
 // ----------------------
 

@@ -1,4 +1,4 @@
-Electbyte's Mugen font files are licensed under a
+Elecbyte's M.U.G.E.N font files are licensed under a
 Creative Commons 3.0 Non-commercial License, with optional attribution. 
 http://creativecommons.org/licenses/by-nc/3.0/
 
