@@ -1,0 +1,193 @@
+; Bay 11
+; This stage showcases Ikemen GO's 3D model lighting and shadow features
+; Props and textures generated with AI tools
+; Ikemen GO logo created by Cylia Margatroid
+; Licensed under CC BY 3.0
+
+;--------------------------------------------------------------------------------------------------
+[Info]
+name = "Bay 11"                     ; Name of the stage
+author = "Phantom.of.the.Server"    ; Stage author name
+versiondate = 05.12.2026            ; Version date of the stage
+ikemenversion = 1.1                 ; Version of Ikemen GO the stage is made for
+
+;--------------------------------------------------------------------------------------------------
+[Music]
+; Music file, or leave blank for no music
+bgmusic =
+
+; Music volume in percent
+bgmvolume = 100
+
+; Where the music loops back from and to, in samples. Leave blank to loop the whole track
+bgmloopstart =
+bgmloopend =
+
+;--------------------------------------------------------------------------------------------------
+[Camera]
+; Camera starting position
+startx = 0
+starty = 0
+
+; Left and right bounds of camera
+; These determine how wide the stage is
+boundleft = -240
+boundright = 240
+
+; High and low bound of camera
+; High is a negative number
+; Make it more negative if you want the camera to be able to move higher
+; Low should usually be 0
+boundhigh = -480
+boundlow = 0
+
+; Horizontal distance player is from edge before camera starts to move left or right
+tension = 120
+
+; Space kept above the highest and below the lowest character when the camera moves or zooms
+tensionhigh = 240
+tensionlow = 0
+
+; How much the camera moves up to follow the highest player, from 0 to 1
+; This value is ignored when tensionhigh and tensionlow are used
+verticalfollow = 1
+
+; Number of pixels beyond the top and bottom of the screen that may be drawn
+overdrawhigh = 0
+overdrawlow = 0
+
+; Pixels that may be cut from the top and bottom when the screen aspect is shorter than the stage's
+cuthigh = 104
+cutlow = 16
+
+; Zoom at round start, and how far the camera can zoom out and in
+startzoom = 1
+zoomout = 0.80
+zoomin = 1
+
+; Vertical field of view of the 3D camera, in degrees
+; Higher values show more of the stage with stronger perspective, lower values look flatter
+fov = 50
+
+; Moves the camera view up or down
+yshift = 0
+
+;--------------------------------------------------------------------------------------------------
+[PlayerInfo]
+; --- Player 1 ---
+; Player 1 starting coordinates
+p1startx = -140
+p1starty = 0
+p1facing = 1
+
+; --- Player 2 ---
+; Player 2 starting coordinates
+p2startx = 140
+p2starty = 0
+p2facing = -1
+
+; --- Common ---
+; Absolute limit that any player can move on the X axis
+; These values should be larger than boundLeft and boundRight
+leftbound = -2000
+rightbound = 2000
+
+;--------------------------------------------------------------------------------------------------
+[Bound]
+; Distance from left/right edge of screen that players can move to
+screenleft = 30
+screenright = 30
+
+;--------------------------------------------------------------------------------------------------
+[StageInfo]
+; For 3D stages, this value is ignored and is instead calculated automatically from the model
+zoffset = 432
+
+; Makes the players automatically face each other
+autoturn = 1
+
+; Set to 1 to have the background reset itself between rounds
+resetBG = 0
+
+; Width and height of the local coordinate space of the stage
+localcoord = 640, 480
+
+;--------------------------------------------------------------------------------------------------
+[Shadow]
+; Shadow darkening intensity
+; Valid values range from 0 (lightest) to 255 (darkest)
+intensity = 96
+
+; Shadow color given in r,g,b
+; Valid values for each range from 0 (lightest) to 255 (darkest)
+; Intensity and color's effects add up to give the final shadow result
+color = 0, 0, 0
+
+; Vertical scale of the shadow
+yscale = 0.75
+
+; Range over which the shadow is visible
+; The first value is the high level, and the second is the middle level
+; Both represent y-coordinates of the player
+; The shadow is invisible above the high level and fully visible below the middle level
+; The shadow is faded in between the two levels
+fade.range = -480, 0
+
+; These sprite shadows are separate from the model's shadows
+; The settings below lay them flat in perspective, to match the 3D floor
+; Focal length is the lens, in stage local units:
+; (localcoordHeight / 2) / tan(fov / 2) = 515 at 640x480, fov 50
+xangle = 90
+focallength = 515
+projection = perspective
+
+;--------------------------------------------------------------------------------------------------
+[Reflection]
+; Intensity of reflection (from 0 to 255)
+intensity = 0
+
+;--------------------------------------------------------------------------------------------------
+; Main background definition
+;--------------------------------------------------------------------------------------------------
+[BGdef]
+; Filename of 3D model file
+; Supported file types are gltf and glb
+; It is recommended to use PNG/JPEG/embedded image format for textures
+; Compressed DDS textures are not supported
+; Make sure the world origin of the model is at the camera's starting point
+model = bay11.glb
+
+; Filename of .sff file, required by spec (and for stage portraits)
+spr = bay11.sff
+
+; Color shown where nothing covers the screen
+bgclearcolor = 0, 0, 0
+
+; Set to 1 to clear the screen to magenta before drawing layer 0 (the default background)
+; Good for spotting "holes" in your background
+debugbg = 0
+
+;--------------------------------------------------------------------------------------------------
+; Model definition
+;--------------------------------------------------------------------------------------------------
+[Model]
+; X, Y, and Z coordinates of the model
+offset = 0, -0.375, -1
+
+; Converts model units to stage units
+scale = 0.100, 0.100, 0.100
+
+; An HDR file is added so that anything the lamps don't reach isn't pitch black
+; It adds the missing ambient light and reflections
+; This one is a dim cool blue for moonlight, so the warm lamps stand out
+environment = bay11.hdr
+
+; Strength of the HDR light, 1 uses the image's own brightness
+environmentintensity = 0.10
+
+;--------------------------------------------------------------------------------------------------
+; Stage portrait animation
+;--------------------------------------------------------------------------------------------------
+; Simple static portrait, in case the motif needs one
+[Begin Action 9000]
+9000,1, 0,0, 1

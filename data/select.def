@@ -285,6 +285,7 @@ slot {
     stages/stage3d.def
     stages/stage3d_outline.def
 }
+stages/bay11.def
 slot {
     stages/stageZ.def
     stages/stageZ_deep.def
