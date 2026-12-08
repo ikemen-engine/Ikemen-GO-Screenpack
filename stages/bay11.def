@@ -172,14 +172,14 @@ debugbg = 0
 ;--------------------------------------------------------------------------------------------------
 [Model]
 ; X, Y, and Z coordinates of the model
-offset = 0, -0.375, -1
+offset = 0, -3.75, -10
 
-; Converts model units to stage units
-scale = 0.100, 0.100, 0.100
+; Scale of the model relative to its original authored size
+scale = 1, 1, 1
 
-; An HDR file is added so that anything the lamps don't reach isn't pitch black
-; It adds the missing ambient light and reflections
-; This one is a dim cool blue for moonlight, so the warm lamps stand out
+; An HDR file lights whatever the lamps don't reach, so that it isn't pitch black
+; It adds ambient light and reflections, and also fills the model shadows
+; This one is dim and nearly neutral, so those shadows look natural
 environment = bay11.hdr
 
 ; Strength of the HDR light, 1 uses the image's own brightness
