@@ -100,7 +100,7 @@ file = 0-42.png
 group = 0
 image = 43
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-43.png
@@ -109,16 +109,16 @@ file = 0-43.png
 group = 0
 image = 44
 xaxis = 0
-yaxis = -3
+yaxis = 0
 flags = 0
 palette = 0,0
-file = 0-39.png
+file = 0-44.png
 
 [SpriteDef]
 group = 0
 image = 45
 xaxis = 0
-yaxis = -2
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-45.png
@@ -127,7 +127,7 @@ file = 0-45.png
 group = 0
 image = 46
 xaxis = 0
-yaxis = -4
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-46.png
@@ -235,7 +235,7 @@ file = 0-57.png
 group = 0
 image = 58
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-58.png
@@ -244,7 +244,7 @@ file = 0-58.png
 group = 0
 image = 59
 xaxis = 0
-yaxis = -3
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-59.png
@@ -262,7 +262,7 @@ file = 0-60.png
 group = 0
 image = 61
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-61.png
@@ -289,7 +289,7 @@ file = 0-63.png
 group = 0
 image = 64
 xaxis = 0
-yaxis = 1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-64.png
@@ -568,10 +568,10 @@ file = 0-94.png
 group = 0
 image = 95
 xaxis = 0
-yaxis = -4
+yaxis = 0
 flags = 0
 palette = 0,0
-file = 0-45.png
+file = 0-95.png
 
 [SpriteDef]
 group = 0
@@ -586,7 +586,7 @@ file = 0-96.png
 group = 0
 image = 97
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-97.png
@@ -595,7 +595,7 @@ file = 0-97.png
 group = 0
 image = 98
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-98.png
@@ -604,7 +604,7 @@ file = 0-98.png
 group = 0
 image = 99
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-99.png
@@ -613,7 +613,7 @@ file = 0-99.png
 group = 0
 image = 100
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-100.png
@@ -622,7 +622,7 @@ file = 0-100.png
 group = 0
 image = 101
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-101.png
@@ -631,7 +631,7 @@ file = 0-101.png
 group = 0
 image = 102
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-102.png
@@ -640,7 +640,7 @@ file = 0-102.png
 group = 0
 image = 103
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-103.png
@@ -649,7 +649,7 @@ file = 0-103.png
 group = 0
 image = 104
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-104.png
@@ -658,7 +658,7 @@ file = 0-104.png
 group = 0
 image = 105
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-105.png
@@ -667,7 +667,7 @@ file = 0-105.png
 group = 0
 image = 106
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-106.png
@@ -676,7 +676,7 @@ file = 0-106.png
 group = 0
 image = 107
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-107.png
@@ -685,7 +685,7 @@ file = 0-107.png
 group = 0
 image = 108
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-108.png
@@ -694,7 +694,7 @@ file = 0-108.png
 group = 0
 image = 109
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-109.png
@@ -703,7 +703,7 @@ file = 0-109.png
 group = 0
 image = 110
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-110.png
@@ -712,7 +712,7 @@ file = 0-110.png
 group = 0
 image = 111
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-111.png
@@ -721,7 +721,7 @@ file = 0-111.png
 group = 0
 image = 112
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-112.png
@@ -730,7 +730,7 @@ file = 0-112.png
 group = 0
 image = 113
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-113.png
@@ -739,7 +739,7 @@ file = 0-113.png
 group = 0
 image = 114
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-114.png
@@ -748,7 +748,7 @@ file = 0-114.png
 group = 0
 image = 115
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-115.png
@@ -757,7 +757,7 @@ file = 0-115.png
 group = 0
 image = 116
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-116.png
@@ -766,7 +766,7 @@ file = 0-116.png
 group = 0
 image = 117
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-117.png
@@ -775,7 +775,7 @@ file = 0-117.png
 group = 0
 image = 118
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-118.png
@@ -784,7 +784,7 @@ file = 0-118.png
 group = 0
 image = 119
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-119.png
@@ -793,7 +793,7 @@ file = 0-119.png
 group = 0
 image = 120
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-120.png
@@ -802,7 +802,7 @@ file = 0-120.png
 group = 0
 image = 121
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-121.png
@@ -811,7 +811,7 @@ file = 0-121.png
 group = 0
 image = 122
 xaxis = 0
-yaxis = -1
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-122.png
@@ -847,7 +847,286 @@ file = 0-125.png
 group = 0
 image = 126
 xaxis = 0
-yaxis = -2
+yaxis = 0
 flags = 0
 palette = 0,0
 file = 0-126.png
+
+[SpriteDef]
+group = 0
+image = 161
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-161.png
+
+[SpriteDef]
+group = 0
+image = 162
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-162.png
+
+[SpriteDef]
+group = 0
+image = 163
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-163.png
+
+[SpriteDef]
+group = 0
+image = 164
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-164.png
+
+[SpriteDef]
+group = 0
+image = 165
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-165.png
+
+[SpriteDef]
+group = 0
+image = 166
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-166.png
+
+[SpriteDef]
+group = 0
+image = 167
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-167.png
+
+[SpriteDef]
+group = 0
+image = 168
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-168.png
+
+[SpriteDef]
+group = 0
+image = 169
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-169.png
+
+[SpriteDef]
+group = 0
+image = 170
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-170.png
+
+[SpriteDef]
+group = 0
+image = 171
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-171.png
+
+[SpriteDef]
+group = 0
+image = 172
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-172.png
+
+[SpriteDef]
+group = 0
+image = 173
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-173.png
+
+[SpriteDef]
+group = 0
+image = 174
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-174.png
+
+[SpriteDef]
+group = 0
+image = 175
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-175.png
+
+[SpriteDef]
+group = 0
+image = 176
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-176.png
+
+[SpriteDef]
+group = 0
+image = 177
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-177.png
+
+[SpriteDef]
+group = 0
+image = 178
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-178.png
+
+[SpriteDef]
+group = 0
+image = 179
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-179.png
+
+[SpriteDef]
+group = 0
+image = 180
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-180.png
+
+[SpriteDef]
+group = 0
+image = 181
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-181.png
+
+[SpriteDef]
+group = 0
+image = 182
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-182.png
+
+[SpriteDef]
+group = 0
+image = 183
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-183.png
+
+[SpriteDef]
+group = 0
+image = 184
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-184.png
+
+[SpriteDef]
+group = 0
+image = 185
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-185.png
+
+[SpriteDef]
+group = 0
+image = 186
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-186.png
+
+[SpriteDef]
+group = 0
+image = 187
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-187.png
+
+[SpriteDef]
+group = 0
+image = 188
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-188.png
+
+[SpriteDef]
+group = 0
+image = 189
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-189.png
+
+[SpriteDef]
+group = 0
+image = 190
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-190.png
+
+[SpriteDef]
+group = 0
+image = 191
+xaxis = 0
+yaxis = 0
+flags = 0
+palette = 0,0
+file = 0-191.png
