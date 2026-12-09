@@ -30,5 +30,5 @@ Offset = 0,0
 File = pixel.sff
 
 ; Note: All units are in pixels.
-; Text rendered with bitmap fonts may be in ASCII only.
+; Text rendered with bitmap fonts may be in Unicode, with code points as sprite numbers.
 ; See files in work/font for information on creating the sff.
