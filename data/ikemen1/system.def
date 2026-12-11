@@ -422,6 +422,7 @@ stage.move.snd = 100,0
 stage.done.snd = 100,1
 cancel.snd = 100,2
 portrait.spr = 9000,0
+portrait.applypal = 1              ;Use the character's preferred palette on grid portraits
 portrait.offset = 0,0
 portrait.scale = .25,.25
 portrait.loading.spr = 1000,0
@@ -606,7 +607,6 @@ p1.face2.offset = 0, 94
 p1.face2.scale = 1, 1
 p1.face2.facing = 1
 p1.face2.window = 0,46, 476,629
-p1.face2.applypal = 1
 
 p2.face2.spr = 9000,1
 p2.face2.projection = perspective
@@ -617,7 +617,6 @@ p2.face2.offset = 1279, 94
 p2.face2.scale = 1, 1
 p2.face2.facing = -1
 p2.face2.window = 802,46, 1280,629
-p2.face2.applypal = 1
 
 p1.face2.random.spr = 151,0
 p1.face2.random.offset = 0, 94
@@ -815,6 +814,8 @@ paletteselect = 3
 ; 1 - Palette menu enabled. Initial selected palette is 1
 ; 2 - Palette menu enabled. Initial selected palette corresponds to key pressed (a = 1, b = 2, etc)
 ; 3 - Palette menu enabled. Initial selected palette corresponds to key pressed + keymap (a = 4, x = 1, etc for Kung Fu Man)
+
+palmenu.random.applypal = 1        ;Cycle colors while previewing the random palette
 
 p1.palmenu.pos = 220, 140
 p2.palmenu.pos = 1060, 140
@@ -2684,6 +2685,7 @@ item.name.active2.font = 2,0,1
 item.name.uppercase = 1
 ;item.face.anim = 
 item.face.spr = 9000, 0
+item.face.applypal = 1
 item.face.offset = 700, 164
 item.face.facing = 1
 item.face.scale = 0.36, 0.36
