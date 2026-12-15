@@ -1,19 +1,19 @@
 <#f0f000>:Unique Attacks:</>
-High Kung Fu Blocking						_F_+^X
-Low Kung Fu Blocking						_DF_+^X
-Air Kung Fu Blocking						_AIR_F_+^X
+High Kung Fu Blocking						_F_+^X		<hint:"Parries standing attacks.">
+Low Kung Fu Blocking						_DF_+^X		<hint:"Parries crouching attacks.">
+Air Kung Fu Blocking						_AIR_F_+^X	<hint:"Parries aerial attacks.">
 
 <#f0f000>:Throws:</>
-Kung Fu Throw								[_B/_F]_+^Y
+Kung Fu Throw								[_B/_F]_+^Y	<hint:"Throws the opponent.">
 
 <#f0f000>:Special Moves:</>
-Kung Fu Palm_EX								_QDF^P
-Kung Fu Upper_EX							_DSF^P
-Kung Fu Blow_EX								_QDB^P
-Kung Fu Zankou_EX							_QDF^K
-Kung Fu Knee_EX								_F_F^K
-_!Extra kick								^K
+Kung Fu Palm_EX								_QDF^P		<hint:"Lunge attack. Damage varies by button. EX wires on hit.">
+Kung Fu Upper_EX							_DSF^P		<hint:"Rising punch that launches opponents. EX hits twice.">
+Kung Fu Blow_EX								_QDB^P		<hint:"Hits both sides with slight pushback. EX pushes farther.">
+Kung Fu Zankou_EX							_QDF^K		<hint:"Shoulder charge. Range varies by button. EX hits twice.">
+Kung Fu Knee_EX								_F_F^K		<hint:"Rising knee. Angle varies by button. EX hits twice.">
+_!Extra kick								^K			<hint:"Follow-up kick after Kung Fu Knee.">
 
 <#f0f000>:Super Moves:</>
-Triple Kung Fu Palm <#bebebe>(1000)</>		_QDF_QDF^P
-Smash Kung Fu Upper <#bebebe>(1000)</>		_QDB_QDB^P
+Triple Kung Fu Palm <#bebebe>(1000)</>		_QDF_QDF^P	<hint:"Three-hit Kung Fu Palm. Final hit knocks down.">
+Smash Kung Fu Upper <#bebebe>(1000)</>		_QDB_QDB^P	<hint:"Powerful Kung Fu Upper that launches opponents high.">
