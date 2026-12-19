@@ -286,6 +286,7 @@ slot {
     stages/stage3d_outline.def
 }
 stages/bay11.def
+stages/summitsanctuary.def
 slot {
     stages/stageZ.def
     stages/stageZ_deep.def
