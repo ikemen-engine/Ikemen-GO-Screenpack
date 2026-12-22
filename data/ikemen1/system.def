@@ -338,6 +338,41 @@ mask = 1
 sin.y = 15, 264, 32
 
 ;----------------------------
+;Start screen definition
+[Start Screen]
+; Set to 1 to show Press Start screen before main menu.
+; Attract Mode always uses this screen, regardless of this setting.
+enabled = 0
+fadein.time = 10
+fadeout.time = 10
+time = 600
+
+press.text = Press Start
+press.offset = 640, 551
+press.font = 3,0,0
+press.scale = 1.0, 1.0
+press.blinktime = 30
+
+done.snd = 100, 1
+
+; Attract Mode renders insert element instead of press element while there are no credits
+insert.text = Insert Coin
+insert.offset = 640, 551
+insert.font = 3,0,0
+insert.scale = 1.0, 1.0
+insert.blinktime = 30
+timer.offset = 1080, 680
+timer.font = 2,0,-1
+timer.scale = 1.0, 1.0
+timer.text = %i
+timer.count = 60
+timer.framespercount = 60
+timer.displaytime = 10
+
+; defaults to TitleBgDef (AttractBgDef in Attract Mode), if StartBgDef section is missing
+;[StartBgDef]
+
+;----------------------------
 [Infobox] ;(new in MUGEN 1.0)
 title.offset = 640,38
 title.font = 4,0,0
@@ -2297,26 +2332,7 @@ fadeout.col = 0, 0, 0
 credits.snd = 400, 0
 logo.storyboard = logo.def
 intro.storyboard = intro.def
-start.storyboard = 
-start.time = 600
-start.insert.text = Insert Coin
-start.insert.offset = 640, 551
-start.insert.font = 3,0,0
-start.insert.scale = 1.0, 1.0
-start.insert.blinktime = 30
-start.press.text = Press Start
-start.press.offset = 640, 551
-start.press.font = 3,0,0
-start.press.scale = 1.0, 1.0
-start.press.blinktime = 30
-start.timer.offset = 1080, 680
-start.timer.font = 2,0,-1
-start.timer.scale = 1.0, 1.0
-start.timer.text = %i
-start.timer.count = 60
-start.timer.framespercount = 60
-start.timer.displaytime = 10
-start.done.snd = 100, 1
+storyboard = 
 credits.text = CREDITS: %02d
 credits.offset = 200, 680
 credits.font = 2,0,1
