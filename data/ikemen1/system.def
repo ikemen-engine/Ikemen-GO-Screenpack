@@ -123,6 +123,7 @@ hiscore.bgm.loopend =
 [Title Info]
 fadein.time = 10
 fadeout.time = 10
+fadein.start_screen.time = 0
 menu.pos = 1240,330
 menu.tween.factor = 0.5
 menu.item.font = 4,0,-1
@@ -256,6 +257,7 @@ menu.itemname.exit = EXIT
 ;Title background definition
 [TitleBGdef]
 bgclearcolor = 255,255,255
+resetbg.start_screen = 0
 
 [TitleBG Background Sky]
 type = normal
@@ -345,6 +347,9 @@ sin.y = 15, 264, 32
 enabled = 0
 fadein.time = 10
 fadeout.time = 10
+; No fade when Start leads to the menu
+fadeout.title_info.time = 0
+fadeout.attract_mode.time = 0
 time = 600
 
 press.text = Press Start
@@ -369,8 +374,8 @@ timer.count = 60
 timer.framespercount = 60
 timer.displaytime = 10
 
-; defaults to TitleBgDef (AttractBgDef in Attract Mode), if StartBgDef section is missing
-;[StartBgDef]
+; Uses the [AttractBGdef] (Attract Mode) or [TitleBGdef] background unless spr or elements are defined
+;[StartBGdef]
 
 ;----------------------------
 [Infobox] ;(new in MUGEN 1.0)
@@ -1954,6 +1959,7 @@ roundstowin = 5 ;Number of rounds to get win pose (lose pose otherwise)
 
 ;-----------------------
 ;Survival mode results screen background
+; Uses the [WinBGdef] background unless spr or elements are defined
 [SurvivalResultsBGdef]
 
 
@@ -1971,6 +1977,7 @@ winstext.layerno = 2
 
 ;-----------------------
 ;Time Attack results screen background
+; Uses the [WinBGdef] background unless spr or elements are defined
 [TimeAttackResultsBGdef]
 
 
@@ -2317,9 +2324,8 @@ movelist.arrow.down.scale = 1.0, 1.0
 
 ;-------------------
 ;Training menu screen background
+; Uses the [PauseBGdef] background unless spr or elements are defined
 ;[TrainingPauseBGdef]
-
-; If commented out defaults to [PauseBGdef]
 
 ;-------------------------------------------------------------------
 ;Attract mode definition
@@ -2329,6 +2335,7 @@ fadein.time = 10
 fadein.col = 0, 0, 0
 fadeout.time = 10
 fadeout.col = 0, 0, 0
+fadein.start_screen.time = 0
 credits.snd = 400, 0
 logo.storyboard = logo.def
 intro.storyboard = intro.def
