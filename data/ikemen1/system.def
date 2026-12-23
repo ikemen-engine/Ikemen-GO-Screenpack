@@ -374,8 +374,8 @@ timer.count = 60
 timer.framespercount = 60
 timer.displaytime = 10
 
-; defaults to TitleBgDef (AttractBgDef in Attract Mode), if StartBgDef section is missing
-;[StartBgDef]
+; Uses the [AttractBGdef] (Attract Mode) or [TitleBGdef] background unless spr or elements are defined
+;[StartBGdef]
 
 ;----------------------------
 [Infobox] ;(new in MUGEN 1.0)
@@ -1959,6 +1959,7 @@ roundstowin = 5 ;Number of rounds to get win pose (lose pose otherwise)
 
 ;-----------------------
 ;Survival mode results screen background
+; Uses the [WinBGdef] background unless spr or elements are defined
 [SurvivalResultsBGdef]
 
 
@@ -1976,6 +1977,7 @@ winstext.layerno = 2
 
 ;-----------------------
 ;Time Attack results screen background
+; Uses the [WinBGdef] background unless spr or elements are defined
 [TimeAttackResultsBGdef]
 
 
@@ -2322,9 +2324,8 @@ movelist.arrow.down.scale = 1.0, 1.0
 
 ;-------------------
 ;Training menu screen background
+; Uses the [PauseBGdef] background unless spr or elements are defined
 ;[TrainingPauseBGdef]
-
-; If commented out defaults to [PauseBGdef]
 
 ;-------------------------------------------------------------------
 ;Attract mode definition
