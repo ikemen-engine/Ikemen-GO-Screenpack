@@ -123,6 +123,7 @@ hiscore.bgm.loopend =
 [Title Info]
 fadein.time = 10
 fadeout.time = 10
+fadein.start_screen.time = 0
 menu.pos = 1240,330
 menu.tween.factor = 0.5
 menu.item.font = 4,0,-1
@@ -256,6 +257,7 @@ menu.itemname.exit = EXIT
 ;Title background definition
 [TitleBGdef]
 bgclearcolor = 255,255,255
+resetbg.start_screen = 0
 
 [TitleBG Background Sky]
 type = normal
@@ -345,6 +347,9 @@ sin.y = 15, 264, 32
 enabled = 0
 fadein.time = 10
 fadeout.time = 10
+; No fade when Start leads to the menu
+fadeout.title_info.time = 0
+fadeout.attract_mode.time = 0
 time = 600
 
 press.text = Press Start
@@ -2329,6 +2334,7 @@ fadein.time = 10
 fadein.col = 0, 0, 0
 fadeout.time = 10
 fadeout.col = 0, 0, 0
+fadein.start_screen.time = 0
 credits.snd = 400, 0
 logo.storyboard = logo.def
 intro.storyboard = intro.def
