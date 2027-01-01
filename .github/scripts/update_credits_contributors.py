@@ -17,6 +17,7 @@ CREDITS_PATH = Path("data/ikemen1/credits.def")
 SOURCE_REPOSITORY = "ikemen-engine/Ikemen-GO"
 MIN_COMMITS = 2
 MIN_ADDITIONS = 100
+MIN_SINGLE_COMMIT_ADDITIONS = 1000
 GENERATED_FIRST_LAYER = 5
 COLLECTIVE_TEXT = "Among many other Ikemen GO engine contributors"
 
@@ -135,7 +136,10 @@ def collect_contributors(stats: list[dict[str, Any]]) -> list[Contributor]:
 
 
 def qualifies(contributor: Contributor) -> bool:
-    return contributor["commits"] >= MIN_COMMITS and contributor["additions"] >= MIN_ADDITIONS
+    return contributor["additions"] >= MIN_ADDITIONS and (
+        contributor["commits"] >= MIN_COMMITS
+        or contributor["additions"] >= MIN_SINGLE_COMMIT_ADDITIONS
+    )
 
 
 def display_name(login: str) -> str:
@@ -351,7 +355,8 @@ def print_audit(
 ) -> None:
     print(
         f"Policy: >= {MIN_COMMITS} non-merge commits and >= {MIN_ADDITIONS} "
-        f"cumulative additions in {SOURCE_REPOSITORY}."
+        f"cumulative additions in {SOURCE_REPOSITORY}, or one commit with "
+        f">= {MIN_SINGLE_COMMIT_ADDITIONS} additions."
     )
     print("\nGenerated DEVELOPERS (highest additions first):")
     for contributor in included:
